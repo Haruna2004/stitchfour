@@ -49,6 +49,19 @@ export interface RoomState {
   rematch: { 1: boolean; 2: boolean }
   round: number
   anonymous: boolean // matched game: server-assigned names, no renames
+  score: Score // friend rooms: wins per seat this room; resets when a seat changes hands
+}
+
+export interface Score {
+  1: number
+  2: number
+  draws: number
+}
+
+export const emptyScore = (): Score => ({ 1: 0, 2: 0, draws: 0 })
+
+export function addResult(score: Score, winner: Player | 0): Score {
+  return winner === 0 ? { ...score, draws: score.draws + 1 } : { ...score, [winner]: score[winner] + 1 }
 }
 
 export type ClientMsg =

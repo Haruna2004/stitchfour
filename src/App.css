@@ -204,6 +204,29 @@
   font-size: 13px;
   color: var(--ink-3);
 }
+.labels-vs.is-score {
+  display: grid;
+  justify-items: center;
+  font-style: normal;
+  line-height: 1;
+  min-width: 30px;
+}
+.score-nums {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.score-draws {
+  margin-top: 3px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
 .label-slot {
   position: relative;
   min-width: 0;
@@ -716,8 +739,11 @@
     grid-template-columns: 100%;
     gap: 14px;
   }
-  .labels-vs {
+  .labels-vs:not(.is-score) {
     display: none;
+  }
+  .labels-vs.is-score {
+    justify-items: start;
   }
   .bottom-inner {
     align-items: flex-start;

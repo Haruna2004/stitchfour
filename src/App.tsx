@@ -553,6 +553,17 @@ export default function App() {
             aria: oppSeat ? `${oppSeat.name}${oppSeat.connected ? '' : ', disconnected'}` : isMatched ? 'Waiting for your opponent' : 'Waiting for friend',
           }
 
+  // friend rooms: running head-to-head score, shown once a game has finished
+  const tally = isOnline && !isMatched && room?.score ? room.score : null
+  const score =
+    tally && tally[1] + tally[2] + tally.draws > 0
+      ? {
+          text: `${tally[you]}\u2009–\u2009${tally[opp]}`,
+          draws: tally.draws,
+          aria: `Score: you ${tally[you]}, ${oppSeat?.name ?? 'friend'} ${tally[opp]}${tally.draws ? `, ${tally.draws} drawn` : ''}`,
+        }
+      : null
+
   const chip = mode === 'bot' ? `vs Computer · ${LEVEL_INFO[level].label}` : mode === 'local' ? 'Pass & play' : isMatched ? 'Online · Matched' : `Online · ${code}`
 
   // --- result card
@@ -617,6 +628,8 @@ export default function App() {
                 ? 'Fancy another?'
                 : `${oppName} is reconnecting…`,
       }
+      // friend rooms: lead with the running score
+      if (score) opts.sub = `Score ${score.text}${score.draws ? `, ${score.draws === 1 ? '1 draw' : `${score.draws} draws`}` : ''} · ${opts.sub}`
       card = isMatched
         ? // a stranger: finding someone new comes first, a rematch needs both to agree
           { ...opts, primary: 'Find another player', onPrimary: findAnother, secondary: mine ? 'Waiting…' : 'Rematch', secondaryOff: mine || !oppSeat, onSecondary: askRematch }
@@ -762,9 +775,27 @@ export default function App() {
                     ariaLabel={left.aria}
                     bubble={bubbleFor(left.player)}
                   />
-                  <span className="labels-vs" aria-hidden>
-                    vs
-                  </span>
+                  {score ? (
+                    <span className="labels-vs is-score" role="status" aria-label={score.aria}>
+                      <AnimatePresence mode="popLayout" initial={false}>
+                        <motion.span
+                          key={score.text}
+                          className="score-nums"
+                          initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.5, y: -6 }}
+                          animate={{ opacity: 1, scale: 1, y: 0 }}
+                          exit={{ opacity: 0, scale: 0.8 }}
+                          transition={{ type: 'spring', stiffness: 520, damping: 20 }}
+                        >
+                          {score.text}
+                        </motion.span>
+                      </AnimatePresence>
+                      {score.draws > 0 && <span className="score-draws">{score.draws === 1 ? '1 draw' : `${score.draws} draws`}</span>}
+                    </span>
+                  ) : (
+                    <span className="labels-vs" aria-hidden>
+                      vs
+                    </span>
+                  )}
                   <NameLabel
                     side="right"
                     tag={right.tag}

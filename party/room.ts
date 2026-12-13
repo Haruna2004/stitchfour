@@ -2,6 +2,8 @@ import { Server, type Connection } from 'partyserver'
 import { canPlay, fromMoves, other, type Player } from '../shared/game'
 import {
   TURN_MS,
+  addResult,
+  emptyScore,
   normalizeCode,
   type EndReason,
   type RoomState,
@@ -47,6 +49,7 @@ export class StitchRoom extends Server<Env> {
         rematch: { 1: false, 2: false },
         round: 1,
         anonymous: false,
+        score: emptyScore(),
       },
       owners: { 1: null, 2: null },
       lastActive: Date.now(),
@@ -59,6 +62,7 @@ export class StitchRoom extends Server<Env> {
     this.data.lastActive ??= Date.now() // rooms stored before cleanup existed
     this.data.room.anonymous ??= false // rooms stored before matchmaking existed
     this.data.names ??= null
+    this.data.room.score ??= emptyScore() // rooms stored before scores existed
   }
 
   onConnect(conn: Connection<ConnState>) {
@@ -174,6 +178,7 @@ export class StitchRoom extends Server<Env> {
         return
       }
       owners[seat] = { clientId, name: '', goneSince: null }
+      room.score = emptyScore() // new pairing, fresh score
     }
     const name = helloName(this.data.names, seat, requested)
     owners[seat]!.goneSince = null
@@ -236,6 +241,7 @@ export class StitchRoom extends Server<Env> {
     room.result = { winner, reason }
     room.turnDeadline = null
     room.rematch = { 1: false, 2: false }
+    if (!room.anonymous) room.score = addResult(room.score, winner)
   }
 
   hasLiveConnection(seat: Player, exceptId: string) {

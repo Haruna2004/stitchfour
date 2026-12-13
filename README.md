@@ -30,7 +30,7 @@ It installs to your home screen and works offline.
   </tr>
   <tr>
     <td><b>vs Computer</b><br/>Three levels, from gentle to stubborn. The bot thinks in a background thread, so the board never stutters.</td>
-    <td><b>Online</b><br/>Invite a friend with a 6-letter code or link, or tap <i>Find a player</i> to be paired with someone new. Matched players get random names, so strangers stay anonymous.</td>
+    <td><b>Online</b><br/>Invite a friend with a 6-letter code or link and keep a running score as you rematch, or tap <i>Find a player</i> to be paired with someone new. Matched players get random names, so strangers stay anonymous.</td>
     <td><b>Pass &amp; play</b><br/>Two players on one device. Like vs Computer, it works fully offline once the app has loaded.</td>
   </tr>
 </table>
@@ -43,6 +43,7 @@ It installs to your home screen and works offline.
 - **Light and dark.** Cream linen by day, navy denim by night.
 - **Offline first.** It's an installable PWA. Updates arrive quietly and never interrupt a game in progress.
 - **Fair online play.** The server checks every move, runs a 120-second turn timer, gives you 60 seconds to reconnect, and cleans up empty rooms.
+- **Room score.** Friend rooms keep a head-to-head tally of wins and draws between the name labels. It resets when a new player takes the seat.
 - **Private by default.** No accounts, no cookies, no ads. Analytics are anonymous and can be turned off in the menu.
 
 <img src="docs/media/themes.jpg" alt="Light and dark themes side by side" width="100%" />
